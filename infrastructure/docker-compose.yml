@@ -1,0 +1,67 @@
+# ============================================================================
+# VentureLink AI — local dev stack (v2 — no n8n, no Mongo)
+# ============================================================================
+# Default: API + worker connect to Supabase using DATABASE_URL from apps/api/.env.
+# The local `postgres` service is kept ONLY as an optional fallback for fully
+# offline development; comment its `depends_on` out if you don't want it running.
+# REDIS_URL is overridden here because the .env value (redis://localhost:6379)
+# doesn't resolve inside the Docker network — `redis` is the Compose service.
+# ----------------------------------------------------------------------------
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: venturelink
+      POSTGRES_PASSWORD: pw
+      POSTGRES_DB: venturelink
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U venturelink"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ../apps/api
+    env_file:
+      - ../apps/api/.env
+    environment:
+      # Force worker mode off and rewrite REDIS_URL for the Docker network.
+      # DATABASE_URL / DIRECT_URL flow through from .env (Supabase).
+      WORKER: "false"
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "3000:3000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ../apps/api
+    env_file:
+      - ../apps/api/.env
+    environment:
+      WORKER: "true"
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata: {}

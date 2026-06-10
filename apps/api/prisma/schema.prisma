@@ -1,0 +1,408 @@
+// ============================================================================
+// VentureLink AI — Prisma schema (v2 — PostgreSQL only, Supabase-hosted)
+// Backed by: pgcrypto, pg_trgm, vector (pgvector), citext extensions
+// ============================================================================
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+  // Native build target for local dev; explicit Alpine + OpenSSL 3.0 target so
+  // the engine bundled into the Docker image links against the libssl that
+  // node:20-alpine actually ships (libssl.so.3, not the legacy 1.1.x).
+  binaryTargets   = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+  extensions = [pgcrypto, pg_trgm, vector, citext]
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum Role {
+  STARTUP
+  INVESTOR
+  ADMIN
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum ProfileState {
+  INTERVIEW
+  GENERATING
+  INCOMPLETE
+  DRAFT
+  PUBLISHED
+  NEGOTIATION
+  CLOSED
+  DELETED
+}
+
+enum SessionState {
+  OPEN
+  CONCLUDED
+  ABORTED
+}
+
+enum ChatSender {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+enum DocumentStatus {
+  UPLOADED
+  PARSING
+  PARSED
+  INDEXED
+  FAILED
+  EXTRACTION_FAILED
+}
+
+enum DmThreadStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CLOSED
+}
+
+// ---------------------------------------------------------------------------
+// Users / Auth
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String     @id @default(uuid()) @db.Uuid
+  email         String     @unique @db.Citext
+  passwordHash  String     @map("password_hash")
+  role          Role
+  status        UserStatus @default(PENDING)
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  investor      InvestorAccount?
+  profiles      StartupProfile[]
+  refreshTokens RefreshToken[]
+  dmMessages    DmMessage[]
+  notifications Notification[]
+
+  @@index([role, status], map: "ix_users_role_status")
+  @@map("users")
+}
+
+model InvestorAccount {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @unique @map("user_id") @db.Uuid
+  companyName String   @map("company_name")
+  verified    Boolean  @default(false)
+  sectors     String[] @default([])
+  stages      String[] @default([])
+  budgetMin   Decimal? @map("budget_min") @db.Decimal(14, 2)
+  budgetMax   Decimal? @map("budget_max") @db.Decimal(14, 2)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  widgets     Widget[]
+  directLeads DirectLead[]
+  dmThreads   DmThread[]
+  viewEvents  ViewEvent[]
+  widgetLeads WidgetLead[]
+
+  @@map("investor_accounts")
+}
+
+model RefreshToken {
+  jti       String   @id @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  familyId  String   @map("family_id") @db.Uuid
+  issuedAt  DateTime @default(now()) @map("issued_at") @db.Timestamptz(6)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  revoked   Boolean  @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+// ---------------------------------------------------------------------------
+// Startup profiles (with pgvector embedding)
+// ---------------------------------------------------------------------------
+
+model StartupProfile {
+  id             String       @id @default(uuid()) @db.Uuid
+  ownerId        String       @map("owner_id") @db.Uuid
+  state          ProfileState @default(INTERVIEW)
+  problem        String?
+  solution       String?
+  market         String?
+  traction       String?
+  ask            String?
+  sector         String?
+  stage          String?
+  meta           Json         @default("{}")
+  // embedding VECTOR(768)  — handled in the migration SQL, not via Prisma type
+  embeddingModel String?      @map("embedding_model")
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  publishedAt    DateTime?    @map("published_at") @db.Timestamptz(6)
+
+  owner       User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  sessions    ChatSession[]
+  directLead  DirectLead?
+  dmThreads   DmThread[]
+  viewEvents  ViewEvent[]
+  documents   FounderDocument[]
+  knownFacts  KnownFacts?
+
+  @@index([state], map: "ix_profiles_state")
+  @@index([sector, stage], map: "ix_profiles_sector_stage")
+  @@map("startup_profiles")
+}
+
+// ---------------------------------------------------------------------------
+// Widgets & Direct Leads
+// ---------------------------------------------------------------------------
+
+model Widget {
+  id              String    @id @default(uuid()) @db.Uuid
+  investorId      String    @map("investor_id") @db.Uuid
+  keyId           String    @unique @map("key_id")
+  keyHash         String    @map("key_hash")
+  originAllowlist String[]  @default([]) @map("origin_allowlist")
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  rotatedAt       DateTime? @map("rotated_at") @db.Timestamptz(6)
+
+  investor    InvestorAccount @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  directLeads DirectLead[]
+  sessions    ChatSession[]
+  leads       WidgetLead[]
+
+  @@map("widgets")
+}
+
+// WidgetLead — a pitch submitted by an (anonymous) founder through an investor's
+// embedded intake widget. Distinct from DirectLead, which links an existing
+// StartupProfile; widget leads are raw inbound submissions with no account yet.
+model WidgetLead {
+  id          String   @id @default(uuid()) @db.Uuid
+  widgetId    String   @map("widget_id") @db.Uuid
+  investorId  String   @map("investor_id") @db.Uuid
+  founderName String   @map("founder_name")
+  email       String
+  company     String?
+  pitch       String
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  widget   Widget          @relation(fields: [widgetId], references: [id], onDelete: Cascade)
+  investor InvestorAccount @relation(fields: [investorId], references: [id], onDelete: Cascade)
+
+  @@index([investorId, createdAt(sort: Desc)], map: "ix_widget_leads_investor_created")
+  @@map("widget_leads")
+}
+
+model DirectLead {
+  profileId  String   @id @map("profile_id") @db.Uuid
+  investorId String   @map("investor_id") @db.Uuid
+  widgetId   String   @map("widget_id") @db.Uuid
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz(6)
+
+  profile  StartupProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  investor InvestorAccount @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  widget   Widget          @relation(fields: [widgetId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt], map: "ix_leads_expires")
+  @@map("direct_leads")
+}
+
+// ---------------------------------------------------------------------------
+// Chat sessions + messages (replaces MongoDB in v2)
+// ---------------------------------------------------------------------------
+
+model ChatSession {
+  id        String       @id @default(uuid()) @db.Uuid
+  profileId String       @map("profile_id") @db.Uuid
+  widgetId  String?      @map("widget_id") @db.Uuid
+  status    SessionState @default(OPEN)
+  summary   String?
+  startedAt DateTime     @default(now()) @map("started_at") @db.Timestamptz(6)
+  endedAt   DateTime?    @map("ended_at") @db.Timestamptz(6)
+
+  profile  StartupProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  widget   Widget?        @relation(fields: [widgetId], references: [id])
+  messages ChatMessage[]
+
+  @@map("chat_sessions")
+}
+
+model ChatMessage {
+  id        String     @id @default(uuid()) @db.Uuid
+  sessionId String     @map("session_id") @db.Uuid
+  role      ChatSender
+  content   String
+  tokens    Int?
+  meta      Json       @default("{}")
+  ts        DateTime   @default(now()) @db.Timestamptz(6)
+
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, ts], map: "ix_chat_msgs_session_ts")
+  @@map("chat_messages")
+}
+
+// ---------------------------------------------------------------------------
+// DM + Data Room
+// ---------------------------------------------------------------------------
+
+model DmThread {
+  id                String         @id @default(uuid()) @db.Uuid
+  profileId         String         @map("profile_id") @db.Uuid
+  investorId        String         @map("investor_id") @db.Uuid
+  status            DmThreadStatus @default(PENDING)
+  ndaSigned         Boolean        @default(false) @map("nda_signed")
+  ndaSignedAt       DateTime?      @map("nda_signed_at") @db.Timestamptz(6)
+  respondedAt       DateTime?      @map("responded_at") @db.Timestamptz(6)
+  founderConfirmed  Boolean        @default(false) @map("founder_confirmed")
+  investorConfirmed Boolean        @default(false) @map("investor_confirmed")
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  profile  StartupProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  investor InvestorAccount @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  messages DmMessage[]
+  files    DataRoomFile[]
+
+  @@unique([profileId, investorId])
+  @@map("dm_threads")
+}
+
+model DmMessage {
+  id       String   @id @default(uuid()) @db.Uuid
+  threadId String   @map("thread_id") @db.Uuid
+  senderId String   @map("sender_id") @db.Uuid
+  body     String
+  sentAt   DateTime @default(now()) @map("sent_at") @db.Timestamptz(6)
+
+  thread DmThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  sender User     @relation(fields: [senderId], references: [id])
+
+  @@index([threadId, sentAt(sort: Desc)], map: "ix_dm_messages_thread_sent")
+  @@map("dm_messages")
+}
+
+model DataRoomFile {
+  id         String   @id @default(uuid()) @db.Uuid
+  threadId   String   @map("thread_id") @db.Uuid
+  name       String
+  sizeBytes  BigInt   @map("size_bytes")
+  sha256     String
+  objectKey  String   @map("object_key")
+  wrappedDek Bytes    @map("wrapped_dek")
+  iv         Bytes
+  authTag    Bytes    @map("auth_tag")
+  uploadedAt DateTime @default(now()) @map("uploaded_at") @db.Timestamptz(6)
+
+  thread DmThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@map("dataroom_files")
+}
+
+// ---------------------------------------------------------------------------
+// In-app notifications
+// ---------------------------------------------------------------------------
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  type      String
+  title     String
+  body      String?
+  link      String?
+  threadId  String?   @map("thread_id") @db.Uuid
+  readAt    DateTime? @map("read_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)], map: "ix_notifications_user_created")
+  @@map("notifications")
+}
+
+// ---------------------------------------------------------------------------
+// Analytics
+// ---------------------------------------------------------------------------
+
+model ViewEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  profileId  String   @map("profile_id") @db.Uuid
+  investorId String   @map("investor_id") @db.Uuid
+  viewedAt   DateTime @default(now()) @map("viewed_at") @db.Timestamptz(6)
+
+  profile  StartupProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  investor InvestorAccount @relation(fields: [investorId], references: [id], onDelete: Cascade)
+
+  @@map("view_events")
+}
+
+// ---------------------------------------------------------------------------
+// Component 5 — Founder Documents + RAG
+// ---------------------------------------------------------------------------
+
+model FounderDocument {
+  id         String         @id @default(uuid()) @db.Uuid
+  profileId  String         @map("profile_id") @db.Uuid
+  name       String
+  mime       String
+  sizeBytes  BigInt         @map("size_bytes")
+  sha256     String
+  objectKey  String         @map("object_key")
+  wrappedDek Bytes          @map("wrapped_dek")
+  iv         Bytes
+  authTag    Bytes          @map("auth_tag")
+  status     DocumentStatus @default(UPLOADED)
+  error      String?
+  pages      Int?
+  uploadedAt DateTime       @default(now()) @map("uploaded_at") @db.Timestamptz(6)
+  parsedAt   DateTime?      @map("parsed_at") @db.Timestamptz(6)
+  indexedAt  DateTime?      @map("indexed_at") @db.Timestamptz(6)
+
+  profile StartupProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  chunks  DocumentChunk[]
+
+  @@index([profileId], map: "ix_fdocs_profile")
+  @@index([status], map: "ix_fdocs_status")
+  @@map("founder_documents")
+}
+
+model DocumentChunk {
+  id             String   @id @default(uuid()) @db.Uuid
+  documentId     String   @map("document_id") @db.Uuid
+  chunkIndex     Int      @map("chunk_index")
+  page           Int?
+  content        String
+  tokens         Int?
+  // embedding VECTOR(768) — handled in migration SQL
+  embeddingModel String?  @map("embedding_model")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  document FounderDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, chunkIndex])
+  @@index([documentId], map: "ix_dchunks_doc")
+  @@map("document_chunks")
+}
+
+model KnownFacts {
+  profileId String   @id @map("profile_id") @db.Uuid
+  facts     Json     @default("{}")
+  accepted  Json     @default("{}")
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  profile StartupProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@map("known_facts")
+}

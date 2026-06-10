@@ -1,0 +1,505 @@
+{
+  "common": {
+    "appName": "VentureLink AI",
+    "tagline": "Startup ve yatırımcıları AI ile eşleştirir.",
+    "loading": "Yükleniyor…",
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "continue": "Devam et",
+    "back": "Geri",
+    "tryAgain": "Tekrar dene",
+    "language": "Dil",
+    "skipToContent": "Ana içeriğe atla"
+  },
+  "auth": {
+    "login": {
+      "title": "Giriş yap",
+      "subtitle": "Hesabına eriş ve kaldığın yerden devam et.",
+      "emailLabel": "E-posta",
+      "emailPlaceholder": "you@company.com",
+      "passwordLabel": "Şifre",
+      "passwordPlaceholder": "En az 8 karakter",
+      "showPassword": "Şifreyi göster",
+      "hidePassword": "Şifreyi gizle",
+      "submit": "Giriş yap",
+      "submitting": "Giriş yapılıyor…",
+      "noAccount": "Hesabın yok mu?",
+      "createAccount": "Hesap oluştur",
+      "success": "Hoş geldin!",
+      "errors": {
+        "invalidCredentials": "E-posta veya şifre yanlış.",
+        "network": "Sunucuya ulaşılamadı. Birazdan tekrar dene.",
+        "generic": "Giriş sırasında bir sorun oldu. Tekrar dener misin?"
+      }
+    },
+    "register": {
+      "title": "Hesap oluştur",
+      "subtitle": "Önce rolünü seç — sonra birkaç bilgiyle başlıyoruz.",
+      "rolePicker": {
+        "title": "Hangi rolle katılıyorsun?",
+        "subtitle": "Bu seçimi hesap içinde değiştiremezsin.",
+        "startup": {
+          "label": "Kurucu / Startup",
+          "description": "Pitch'imi yükleyeyim, yatırımcılar profilimi keşfetsin."
+        },
+        "investor": {
+          "label": "Yatırımcı",
+          "description": "Sektör, evre ve trakte göre startup'ları arayayım."
+        },
+        "cta": "Devam et"
+      },
+      "startup": {
+        "title": "Startup hesabı oluştur",
+        "subtitle": "E-posta + şifreyle başlıyoruz; pitch'i sonra yüklersin.",
+        "submit": "Hesabı oluştur"
+      },
+      "investor": {
+        "title": "Yatırımcı hesabı oluştur",
+        "subtitle": "Şirketin adıyla başlayalım — profilini doğrulamak için kullanılır.",
+        "companyLabel": "Şirket adı",
+        "companyPlaceholder": "Acme Ventures",
+        "submit": "Hesabı oluştur"
+      },
+      "haveAccount": "Hesabın var mı?",
+      "signIn": "Giriş yap",
+      "success": "Hoş geldin — kurulum birazdan başlıyor.",
+      "errors": {
+        "emailTaken": "Bu e-posta zaten kayıtlı. Giriş yapmayı dener misin?",
+        "weakPassword": "Şifre çok zayıf. En az 8 karakter, harf ve rakam içersin.",
+        "generic": "Hesap oluşturulamadı. Lütfen tekrar dene."
+      }
+    },
+    "validation": {
+      "required": "Bu alan zorunlu.",
+      "email": "Geçerli bir e-posta gir.",
+      "minPassword": "Şifre en az 8 karakter olmalı.",
+      "passwordStrength": "Şifre en az bir harf ve bir rakam içermeli.",
+      "minCompanyName": "Şirket adı en az 2 karakter olmalı."
+    }
+  },
+  "founder": {
+    "nav": {
+      "label": "Founder navigasyonu",
+      "onboarding": "Hazırlık",
+      "chat": "Görüşme",
+      "library": "Kütüphane",
+      "dm": "Mesajlar",
+      "profile": "Profil",
+      "analytics": "İstatistikler",
+      "signOut": "Çıkış yap"
+    },
+    "onboarding": {
+      "title": "Pitch belgelerini yükle",
+      "subtitle": "AI, görüşmeden önce dokümanlarından öğrenir — sana iki kez aynı soruyu sormayız.",
+      "dropzone": {
+        "title": "Dosyaları buraya sürükleyip bırak",
+        "hint": "PDF, DOCX, PPTX, TXT veya MD. En fazla {{max}} dosya, her biri {{size}} MB.",
+        "cta": "Dosya seç"
+      },
+      "docs": {
+        "title": "Yüklenen belgeler",
+        "empty": {
+          "title": "Henüz belge yüklemedin",
+          "description": "Pitch deck veya tek sayfalık özetini yükle — AI önce onları okur."
+        },
+        "pages": "sayfa",
+        "delete": "Belgeyi sil",
+        "reparse": "Yeniden işle",
+        "status": {
+          "UPLOADED": "Sıraya alındı",
+          "PARSING": "İşleniyor",
+          "PARSED": "İşlendi",
+          "INDEXED": "Hazır",
+          "FAILED": "Başarısız"
+        }
+      },
+      "facts": {
+        "title": "Belgelerinden çıkarılan bilgiler",
+        "subtitle": "Doğru olanları onayla — görüşmede tekrar sormayız.",
+        "accept": "Onayla",
+        "reject": "Geri al",
+        "fromPage": "{{page}}. sayfadan"
+      },
+      "cta": {
+        "startInterview": "Görüşmeyi başlat →"
+      },
+      "success": {
+        "uploaded": "{{count}} belge yüklendi.",
+        "deleted": "Belge silindi.",
+        "reparseQueued": "Yeniden işleme sıraya alındı."
+      },
+      "errors": {
+        "loadFailed": "Belgeler yüklenemedi.",
+        "uploadFailed": "Yükleme başarısız.",
+        "deleteFailed": "Silme başarısız.",
+        "maxFiles": "En fazla 8 belge yükleyebilirsin.",
+        "tooBig": "\"{{name}}\" {{max}} MB sınırını aşıyor."
+      }
+    },
+    "chat": {
+      "title": "Görüşme",
+      "preamble": "Belgelerinden bildiklerini atlıyoruz — sadece eksikleri soruyoruz.",
+      "alreadyKnown": "Deck'inden öğrenildi",
+      "emptyHint": "Hazır olduğunda bir mesaj yaz — biz başlatırız.",
+      "composerPlaceholder": "Cevabını yaz…",
+      "composerHint": "Enter ile gönder, Shift+Enter ile satır atla.",
+      "send": "Gönder",
+      "sending": "Gönderiliyor…",
+      "thinking": "Yazıyor",
+      "jumpBottom": "En alta git",
+      "ended": {
+        "title": "Görüşme tamamlandı",
+        "description": "Profilin hazırlanıyor — birazdan yönlendirileceksin."
+      },
+      "errors": {
+        "streamFailed": "Bağlantı kesildi. Tekrar gönderebilirsin."
+      },
+      "sessions": {
+        "title": "Görüşmeler",
+        "empty": "Henüz görüşme yok.",
+        "untitled": "(boş görüşme)",
+        "status": {
+          "CONCLUDED": "Bitti",
+          "ABORTED": "İptal"
+        }
+      }
+    },
+    "library": {
+      "title": "Kütüphane",
+      "subtitle": "Belgelerinde arama yap veya doğrudan soru sor.",
+      "noProfile": {
+        "title": "Önce bir profil oluştur",
+        "description": "Önce belgelerini Hazırlık sayfasından yükle."
+      },
+      "search": {
+        "title": "Belgelerde ara",
+        "placeholder": "Örn. 'aylık aktif kullanıcı'",
+        "submit": "Ara",
+        "tip": "Bir terim yaz; pgvector ile semantik en yakın parçaları gösteririz.",
+        "document": "Belge",
+        "page": "{{page}}. sayfa",
+        "relevance": "Alaka: {{score}}%",
+        "empty": {
+          "title": "Eşleşme bulunamadı",
+          "description": "Daha kısa veya farklı bir terim dener misin?"
+        }
+      },
+      "ask": {
+        "title": "Belgelerine soru sor",
+        "subtitle": "Cevap, kaynak rozetleriyle birlikte gelir.",
+        "label": "Sorun",
+        "placeholder": "Örn. 'En son round'da kaç para topladık?'",
+        "submit": "Sor"
+      }
+    },
+    "profile": {
+      "title": "Profil",
+      "subtitle": "AI'ın çıkardığı taslağı düzenle, hazır olduğunda yayınla.",
+      "notFound": "Bu profil bulunamadı.",
+      "relistHint": "İlanın şu anda yayında değil (görüşme aşamasında). Düzenleyip tekrar yayına alabilirsin.",
+      "state": {
+        "INTERVIEW": "Görüşme aşamasında",
+        "GENERATING": "Hazırlanıyor",
+        "INCOMPLETE": "Eksik bilgi",
+        "DRAFT": "Taslak",
+        "PUBLISHED": "Yayında",
+        "NEGOTIATION": "Görüşmede",
+        "CLOSED": "Kapalı",
+        "DELETED": "Silindi"
+      },
+      "fields": {
+        "problem": {
+          "label": "Problem",
+          "hint": "Hangi büyük problemi çözüyorsun?",
+          "placeholder": "Sektördeki ekipler X yüzünden Y sorununu yaşıyor…"
+        },
+        "solution": {
+          "label": "Çözüm",
+          "hint": "Ürünün ne yapıyor, nasıl farklı?",
+          "placeholder": "Z platformu A yaparak…"
+        },
+        "market": {
+          "label": "Pazar",
+          "hint": "Hedef pazar büyüklüğü ve segment.",
+          "placeholder": "TAM/SAM/SOM, coğrafya…"
+        },
+        "traction": {
+          "label": "Trakt",
+          "hint": "Somut sayılar — MRR, kullanıcı, retention.",
+          "placeholder": "Son 3 ayda 4× MRR…"
+        },
+        "ask": {
+          "label": "Talep (Ask)",
+          "hint": "Yatırım miktarı ve kullanım planı.",
+          "placeholder": "12 ay runway için 500K USD…"
+        },
+        "sector": {
+          "label": "Sektör",
+          "hint": "Ana sektör tag'in.",
+          "placeholder": "fintech, healthtech, edtech…"
+        },
+        "stage": {
+          "label": "Aşama",
+          "hint": "Pre-seed, seed, Series A…",
+          "placeholder": "seed"
+        }
+      },
+      "cta": {
+        "save": "Taslağı kaydet",
+        "publish": "Yayınla",
+        "published": "Yayında",
+        "republish": "Güncelle ve yeniden yayınla",
+        "relist": "Tekrar yayına al"
+      },
+      "missingFields": "Yayınlamadan önce şu alanları doldur: {{fields}}",
+      "success": {
+        "saved": "Taslak kaydedildi.",
+        "published": "Profilin yayında — yatırımcılar görmeye başlayabilir."
+      },
+      "errors": {
+        "publishFailed": "Yayınlama başarısız."
+      }
+    },
+    "analytics": {
+      "title": "Profil istatistikleri",
+      "subtitle": "Yatırımcılar profiline nasıl davranıyor?",
+      "noProfile": {
+        "title": "Henüz profil yok",
+        "description": "Önce bir profil oluştur ve yayınla."
+      },
+      "metrics": {
+        "totalViews": "Toplam görüntülenme",
+        "totalViewsHint": "Saatlik aynı yatırımcı tekrarları dedüplike edilir.",
+        "uniqueInvestors": "Tekil yatırımcı",
+        "uniqueInvestorsHint": "5'ten az ise gizlilik için '<5' olarak gösterilir."
+      },
+      "privacyNote": "Bireysel yatırımcı kimlikleri burada gösterilmez."
+    },
+    "dm": {
+      "list": {
+        "title": "Mesajlar",
+        "subtitle": "Yatırımcılardan gelen görüşme istekleri ve aktif sohbetler.",
+        "empty": {
+          "title": "Henüz mesaj yok",
+          "description": "Bir yatırımcı seninle iletişime geçtiğinde görüşme burada belirir."
+        }
+      }
+    }
+  },
+  "investor": {
+    "nav": {
+      "label": "Yatırımcı navigasyonu",
+      "browse": "Keşfet",
+      "widget": "Widget",
+      "dm": "Mesajlar",
+      "signOut": "Çıkış yap"
+    },
+    "browse": {
+      "title": "Startup keşfet",
+      "subtitle": "Filtreyle daralt ya da doğal dille semantik ara.",
+      "modes": {
+        "filter": "Filtreli",
+        "semantic": "Semantik"
+      },
+      "filters": {
+        "query": "Anahtar kelime",
+        "sector": "Sektör",
+        "stage": "Aşama"
+      },
+      "search": {
+        "submit": "Ara",
+        "keywordPlaceholder": "Anahtar kelime — problem alanında arar",
+        "semanticPlaceholder": "Cümleyle anlat — örn. 'ortak tedarik zinciri analizi'"
+      },
+      "empty": {
+        "title": "Sonuç yok",
+        "description": "Farklı bir filtre veya semantik arama dener misin?"
+      },
+      "results": {
+        "match": "Eşleşme: {{score}}%",
+        "noProblem": "Problem belirtilmemiş",
+        "view": "Detay",
+        "collapse": "Kapat",
+        "startDM": "DM başlat"
+      }
+    },
+    "widget": {
+      "title": "Embed widget",
+      "subtitle": "Kendi sitende founder pitch'i topla; her widget kendi origin allowlist ve secret'ına sahip.",
+      "create": "Yeni widget",
+      "openForm": "Formu aç",
+      "leads": {
+        "title": "Gelen başvurular",
+        "empty": "Henüz başvuru gelmedi."
+      },
+      "rotate": "Secret rotate",
+      "snippet": "Kopyalanabilir snippet",
+      "copy": "Kopyala",
+      "copied": "Panoya kopyalandı.",
+      "copyFailed": "Kopyalanamadı — taraycı izin vermedi.",
+      "allowlist": "{{count}} origin",
+      "noAllowlist": "Origin kısıtı yok (herkes embed edebilir — dikkat).",
+      "rotatedOn": "{{date}} tarihinde rotate edildi",
+      "confirmRotate": "Mevcut secret iptal edilecek. Onaylıyor musun?",
+      "empty": {
+        "title": "Henüz widget yok",
+        "description": "İlk widget'ını oluşturup snippet'ı sitene yapıştır."
+      },
+      "createModal": {
+        "title": "Yeni widget oluştur",
+        "description": "Boş bıraktığın origin satırları görmezden gelinir.",
+        "origins": "Origin allowlist",
+        "originsHint": "Tam URL gir, ör. https://yatirimsite.com",
+        "addOrigin": "Origin ekle",
+        "submit": "Oluştur"
+      },
+      "secretModal": {
+        "title": "Widget secret",
+        "description": "Bu secret bir daha gösterilmeyecek — şimdi kopyala ve sakla.",
+        "keyId": "Key ID",
+        "secret": "Secret",
+        "ack": "Anladım, sakladım",
+        "warning": "Secret'ı git/log/screenshot'a yazma. Sızarsa rotate et."
+      }
+    },
+    "dm": {
+      "list": {
+        "title": "Mesajlar",
+        "subtitle": "Başlattığın görüşmeler.",
+        "untitled": "Henüz başlık belirlenmemiş",
+        "empty": {
+          "title": "Henüz mesaj yok",
+          "description": "Keşfet sayfasından bir startup'la görüşme başlatabilirsin."
+        }
+      },
+      "emptyHint": "İlk mesajını yaz — founder bildirim alacak.",
+      "composerPlaceholder": "Mesajını yaz…",
+      "notFound": {
+        "title": "Görüşme bulunamadı",
+        "description": "Bu görüşmeye erişim yetkin yok ya da silinmiş."
+      },
+      "statusLabel": {
+        "PENDING": "İstek bekliyor",
+        "ACCEPTED": "Aktif",
+        "REJECTED": "Reddedildi",
+        "CLOSED": "Kapandı"
+      },
+      "close": {
+        "action": "Görüşmeyi kapat",
+        "confirm": "Görüşmeyi kapatmak istediğine emin misin? Kapatılan görüşmede tekrar mesajlaşamazsınız.",
+        "done": "Görüşme kapatıldı.",
+        "banner": "Bu görüşme kapatıldı."
+      },
+      "deal": {
+        "idleHint": "Anlaşmaya vardıysanız onaylayın — ilan yayından kalkar.",
+        "confirmAction": "Anlaşmayı onayla",
+        "incomingTitle": "Anlaşma onayı isteniyor",
+        "incomingBody": "Karşı taraf anlaşmayı onayladı. Sen de onaylarsan ilan yayından kalkar ve görüşmeye burada devam edersiniz.",
+        "confirm": "Onayla",
+        "decline": "Reddet",
+        "waitingBody": "Anlaşma onayın iletildi. Karşı tarafın onayı bekleniyor.",
+        "retract": "Geri çek",
+        "confirmedBanner": "Anlaşma onaylandı — ilan yayından kaldırıldı. Detayları burada konuşmaya devam edebilirsiniz.",
+        "confirmedToast": "Anlaşma onaylandı.",
+        "declinedToast": "Anlaşma onayı geri alındı."
+      },
+      "request": {
+        "bannerTitle": "Yeni mesaj isteği",
+        "bannerBody": "Bu yatırımcı seninle görüşmek istiyor. Kabul edersen veri odası iki tarafa da açılır.",
+        "accept": "Kabul et",
+        "reject": "Reddet",
+        "acceptedToast": "İstek kabul edildi — veri odası açıldı.",
+        "rejectedToast": "İstek reddedildi.",
+        "waitingBody": "İstek gönderildi. Founder kabul edene kadar bekleniyor.",
+        "rejectedInvestor": "Founder bu görüşme isteğini reddetti.",
+        "rejectedFounder": "Bu isteği reddettin. Görüşme kapalı."
+      },
+      "nda": {
+        "openModal": "NDA imzala",
+        "signed": "NDA imzalandı.",
+        "signedBadge": "NDA imzalı",
+        "pendingBadge": "NDA bekliyor",
+        "requiredToMessage": "İlk mesajı göndermeden önce NDA'yı imzala.",
+        "modal": {
+          "title": "Veri odası için NDA",
+          "description": "Devam etmeden önce gizlilik şartlarını kabul et.",
+          "body1": "Founder bu görüşmeye özel finansal/operasyonel veri paylaşacak.",
+          "body2": "Aşağıdaki şartları imzalayarak NDA'yı kabul ediyorsun:",
+          "point1": "Görülen materyali yalnızca yatırım değerlendirmesinde kullanırsın.",
+          "point2": "Üçüncü taraflarla paylaşmazsın, ekran görüntüsü dağıtmazsın.",
+          "point3": "Görüşme kapansa bile yükümlülük 24 ay sürer.",
+          "disclaimer": "Bu MVP'de basitleştirilmiş bir kabul beyanıdır; üretimde hukuki incelemeden geçer.",
+          "signAndContinue": "İmzala ve devam et"
+        }
+      },
+      "dataroom": {
+        "title": "Veri odası",
+        "upload": "Dosya yükle",
+        "uploaded": "\"{{name}}\" yüklendi.",
+        "ndaRequired": "Önce NDA'yı imzala.",
+        "ndaGate": "Veri odasına erişmek için NDA imzası gerekli.",
+        "lockedGate": "Veri odası, founder isteği kabul ettiğinde açılır.",
+        "closedGate": "Bu görüşme kapatıldı.",
+        "founderDocs": "Founder belgeleri",
+        "sharedFiles": "Görüşmede paylaşılanlar",
+        "download": "İndir",
+        "empty": "Henüz dosya paylaşılmadı."
+      }
+    }
+  },
+  "widgetIntake": {
+    "heading": "Pitch'ini paylaş",
+    "subtitle": "{{company}} ekibine startup'ını birkaç satırda anlat.",
+    "name": { "label": "Adın", "placeholder": "Ad Soyad" },
+    "email": { "label": "E-posta", "placeholder": "you@startup.com" },
+    "company": { "label": "Startup adı (opsiyonel)", "placeholder": "Acme Inc." },
+    "pitch": {
+      "label": "Kısa pitch",
+      "placeholder": "Ne yapıyorsunuz, hangi problemi çözüyorsunuz?"
+    },
+    "submit": "Gönder",
+    "submitting": "Gönderiliyor…",
+    "success": {
+      "title": "Pitch'in iletildi!",
+      "body": "Yatırımcı başvurunu inceleyip seninle iletişime geçebilir."
+    },
+    "notFound": {
+      "title": "Widget bulunamadı",
+      "body": "Bu bağlantı geçersiz ya da kaldırılmış olabilir."
+    },
+    "poweredBy": "VentureLink AI ile güçlendirildi"
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "empty": "Henüz bildirim yok.",
+    "markAllRead": "Tümünü okundu işaretle",
+    "types": {
+      "dm": {
+        "request": "Yeni mesaj isteği",
+        "message": "Yeni mesaj",
+        "accepted": "Mesaj isteğin kabul edildi",
+        "rejected": "Mesaj isteğin reddedildi",
+        "closed": "Görüşme kapatıldı",
+        "dealRequest": "Anlaşma onayı isteniyor",
+        "dealConfirmed": "Anlaşma onaylandı",
+        "dealDeclined": "Anlaşma onayı reddedildi",
+        "relistPrompt": "İlanını tekrar yayına almak ister misin?"
+      },
+      "widget": {
+        "lead": "Yeni widget başvurusu"
+      }
+    }
+  },
+  "errors": {
+    "404": {
+      "title": "Sayfa bulunamadı",
+      "description": "Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.",
+      "cta": "Ana sayfaya dön"
+    },
+    "boundary": {
+      "title": "Bir şeyler ters gitti",
+      "description": "Beklenmedik bir hata oluştu. Sayfayı yenilemek genellikle yardımcı olur.",
+      "cta": "Sayfayı yenile"
+    }
+  }
+}

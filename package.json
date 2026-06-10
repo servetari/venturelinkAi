@@ -1,0 +1,24 @@
+{
+  "name": "venturelink",
+  "private": true,
+  "version": "0.1.0",
+  "description": "VentureLink AI — Automated Corporate–Startup Collaboration Assistant (monorepo root)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "api:dev": "npm --workspace apps/api run dev",
+    "api:build": "npm --workspace apps/api run build",
+    "api:start": "npm --workspace apps/api run start",
+    "api:worker": "npm --workspace apps/api run worker",
+    "prisma:generate": "npm --workspace apps/api run prisma:generate",
+    "prisma:migrate": "npm --workspace apps/api run prisma:migrate",
+    "lint": "npm --workspace apps/api run lint",
+    "typecheck": "npm --workspace apps/api run typecheck",
+    "test": "npm --workspace apps/api run test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

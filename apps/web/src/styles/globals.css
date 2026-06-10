@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Inter font — system fallback yeterli, ama ileride self-host edilebilir. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply font-sans text-ink-800 bg-canvas;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Focus halkası — WCAG AA için 3:1 oranı sağlar; brand-500 üzerinde 4px halo */
+  *:focus-visible {
+    outline: none;
+    @apply ring-2 ring-brand-500 ring-offset-2 ring-offset-canvas rounded-sm;
+  }
+  /* Reduce motion için tüm animation/transition durdurulur */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}

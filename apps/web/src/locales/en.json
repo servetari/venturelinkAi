@@ -1,0 +1,505 @@
+{
+  "common": {
+    "appName": "VentureLink AI",
+    "tagline": "AI-powered matching between startups and investors.",
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "back": "Back",
+    "tryAgain": "Try again",
+    "language": "Language",
+    "skipToContent": "Skip to main content"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Access your account and pick up where you left off.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@company.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "At least 8 characters",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create one",
+      "success": "Welcome back!",
+      "errors": {
+        "invalidCredentials": "Email or password is incorrect.",
+        "network": "Couldn't reach the server. Try again in a moment.",
+        "generic": "Something went wrong signing in. Mind trying again?"
+      }
+    },
+    "register": {
+      "title": "Create an account",
+      "subtitle": "Pick your role first — then we'll get you set up.",
+      "rolePicker": {
+        "title": "Which role are you joining as?",
+        "subtitle": "You can't change this later.",
+        "startup": {
+          "label": "Founder / Startup",
+          "description": "Upload my pitch so investors can discover me."
+        },
+        "investor": {
+          "label": "Investor",
+          "description": "Search startups by sector, stage and traction."
+        },
+        "cta": "Continue"
+      },
+      "startup": {
+        "title": "Create your startup account",
+        "subtitle": "Start with email + password. You'll upload your pitch next.",
+        "submit": "Create account"
+      },
+      "investor": {
+        "title": "Create your investor account",
+        "subtitle": "We start with your firm's name — used to verify your profile.",
+        "companyLabel": "Company name",
+        "companyPlaceholder": "Acme Ventures",
+        "submit": "Create account"
+      },
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "success": "Welcome — let's get you set up.",
+      "errors": {
+        "emailTaken": "That email is already registered. Try signing in instead?",
+        "weakPassword": "Password is too weak. Use at least 8 characters with a letter and a number.",
+        "generic": "We couldn't create your account. Please try again."
+      }
+    },
+    "validation": {
+      "required": "This field is required.",
+      "email": "Enter a valid email.",
+      "minPassword": "Password must be at least 8 characters.",
+      "passwordStrength": "Password must contain at least one letter and one number.",
+      "minCompanyName": "Company name must be at least 2 characters."
+    }
+  },
+  "founder": {
+    "nav": {
+      "label": "Founder navigation",
+      "onboarding": "Onboarding",
+      "chat": "Chat",
+      "library": "Library",
+      "dm": "Messages",
+      "profile": "Profile",
+      "analytics": "Analytics",
+      "signOut": "Sign out"
+    },
+    "onboarding": {
+      "title": "Upload your pitch documents",
+      "subtitle": "The AI learns from your docs before the interview — no repeating yourself.",
+      "dropzone": {
+        "title": "Drag & drop files here",
+        "hint": "PDF, DOCX, PPTX, TXT or MD. Up to {{max}} files, {{size}} MB each.",
+        "cta": "Choose files"
+      },
+      "docs": {
+        "title": "Uploaded documents",
+        "empty": {
+          "title": "No documents yet",
+          "description": "Upload a pitch deck or one-pager — the AI reads them first."
+        },
+        "pages": "pages",
+        "delete": "Delete document",
+        "reparse": "Reparse",
+        "status": {
+          "UPLOADED": "Queued",
+          "PARSING": "Parsing",
+          "PARSED": "Parsed",
+          "INDEXED": "Ready",
+          "FAILED": "Failed"
+        }
+      },
+      "facts": {
+        "title": "Facts extracted from your docs",
+        "subtitle": "Accept what's correct — we won't ask again in the interview.",
+        "accept": "Accept",
+        "reject": "Undo",
+        "fromPage": "from page {{page}}"
+      },
+      "cta": {
+        "startInterview": "Start interview →"
+      },
+      "success": {
+        "uploaded": "{{count}} file(s) uploaded.",
+        "deleted": "Document removed.",
+        "reparseQueued": "Reparse queued."
+      },
+      "errors": {
+        "loadFailed": "Couldn't load documents.",
+        "uploadFailed": "Upload failed.",
+        "deleteFailed": "Delete failed.",
+        "maxFiles": "You can upload up to 8 documents.",
+        "tooBig": "\"{{name}}\" exceeds {{max}} MB."
+      }
+    },
+    "chat": {
+      "title": "Interview",
+      "preamble": "We skip what your deck already says — only the gaps remain.",
+      "alreadyKnown": "Already in your deck",
+      "emptyHint": "Type something to begin — we'll take it from there.",
+      "composerPlaceholder": "Type your answer…",
+      "composerHint": "Enter to send, Shift+Enter for new line.",
+      "send": "Send",
+      "sending": "Sending…",
+      "thinking": "Typing",
+      "jumpBottom": "Jump to bottom",
+      "ended": {
+        "title": "Interview complete",
+        "description": "Your profile is being prepared — redirecting in a moment."
+      },
+      "errors": {
+        "streamFailed": "Connection lost. You can send again."
+      },
+      "sessions": {
+        "title": "Conversations",
+        "empty": "No conversations yet.",
+        "untitled": "(empty)",
+        "status": {
+          "CONCLUDED": "Ended",
+          "ABORTED": "Aborted"
+        }
+      }
+    },
+    "library": {
+      "title": "Library",
+      "subtitle": "Search your documents or ask a question directly.",
+      "noProfile": {
+        "title": "Create a profile first",
+        "description": "Start by uploading documents on the onboarding page."
+      },
+      "search": {
+        "title": "Search documents",
+        "placeholder": "e.g. 'monthly active users'",
+        "submit": "Search",
+        "tip": "Type a term — we'll show the closest semantic matches via pgvector.",
+        "document": "Document",
+        "page": "p. {{page}}",
+        "relevance": "Relevance: {{score}}%",
+        "empty": {
+          "title": "No matches",
+          "description": "Try a shorter or different term."
+        }
+      },
+      "ask": {
+        "title": "Ask your docs",
+        "subtitle": "Answers come with source badges.",
+        "label": "Your question",
+        "placeholder": "e.g. 'How much did we raise in the last round?'",
+        "submit": "Ask"
+      }
+    },
+    "profile": {
+      "title": "Profile",
+      "subtitle": "Edit the AI-generated draft and publish when ready.",
+      "notFound": "We couldn't find that profile.",
+      "relistHint": "Your profile isn't public right now (in negotiation). You can edit it and put it back on the market.",
+      "state": {
+        "INTERVIEW": "In interview",
+        "GENERATING": "Generating",
+        "INCOMPLETE": "Incomplete",
+        "DRAFT": "Draft",
+        "PUBLISHED": "Published",
+        "NEGOTIATION": "In negotiation",
+        "CLOSED": "Closed",
+        "DELETED": "Deleted"
+      },
+      "fields": {
+        "problem": {
+          "label": "Problem",
+          "hint": "What big problem are you solving?",
+          "placeholder": "Teams in this space struggle with X because of Y…"
+        },
+        "solution": {
+          "label": "Solution",
+          "hint": "What does your product do, and how is it different?",
+          "placeholder": "Z platform solves this by…"
+        },
+        "market": {
+          "label": "Market",
+          "hint": "Target market size and segment.",
+          "placeholder": "TAM/SAM/SOM, geography…"
+        },
+        "traction": {
+          "label": "Traction",
+          "hint": "Concrete numbers — MRR, users, retention.",
+          "placeholder": "4× MRR in the past 3 months…"
+        },
+        "ask": {
+          "label": "Ask",
+          "hint": "Investment amount and intended use.",
+          "placeholder": "Raising $500K for 12 months runway…"
+        },
+        "sector": {
+          "label": "Sector",
+          "hint": "Your primary sector tag.",
+          "placeholder": "fintech, healthtech, edtech…"
+        },
+        "stage": {
+          "label": "Stage",
+          "hint": "Pre-seed, seed, Series A…",
+          "placeholder": "seed"
+        }
+      },
+      "cta": {
+        "save": "Save draft",
+        "publish": "Publish",
+        "published": "Live",
+        "republish": "Update & republish",
+        "relist": "Relist"
+      },
+      "missingFields": "Fill these before publishing: {{fields}}",
+      "success": {
+        "saved": "Draft saved.",
+        "published": "Your profile is live — investors can start discovering you."
+      },
+      "errors": {
+        "publishFailed": "Publish failed."
+      }
+    },
+    "analytics": {
+      "title": "Profile analytics",
+      "subtitle": "How are investors engaging with your profile?",
+      "noProfile": {
+        "title": "No profile yet",
+        "description": "Create and publish a profile first."
+      },
+      "metrics": {
+        "totalViews": "Total views",
+        "totalViewsHint": "Same-investor views within an hour are deduplicated.",
+        "uniqueInvestors": "Unique investors",
+        "uniqueInvestorsHint": "Shown as '<5' below 5 for privacy."
+      },
+      "privacyNote": "Individual investor identities aren't shown here."
+    },
+    "dm": {
+      "list": {
+        "title": "Messages",
+        "subtitle": "Conversation requests from investors and your active chats.",
+        "empty": {
+          "title": "No messages yet",
+          "description": "When an investor reaches out, the conversation shows up here."
+        }
+      }
+    }
+  },
+  "investor": {
+    "nav": {
+      "label": "Investor navigation",
+      "browse": "Browse",
+      "widget": "Widget",
+      "dm": "Messages",
+      "signOut": "Sign out"
+    },
+    "browse": {
+      "title": "Discover startups",
+      "subtitle": "Narrow down with filters or search in natural language.",
+      "modes": {
+        "filter": "Filter",
+        "semantic": "Semantic"
+      },
+      "filters": {
+        "query": "Keyword",
+        "sector": "Sector",
+        "stage": "Stage"
+      },
+      "search": {
+        "submit": "Search",
+        "keywordPlaceholder": "Keyword — searches the problem field",
+        "semanticPlaceholder": "Describe in words — e.g. 'shared supply chain analytics'"
+      },
+      "empty": {
+        "title": "No results",
+        "description": "Try a different filter or switch to semantic search."
+      },
+      "results": {
+        "match": "Match: {{score}}%",
+        "noProblem": "No problem stated",
+        "view": "Details",
+        "collapse": "Collapse",
+        "startDM": "Start DM"
+      }
+    },
+    "widget": {
+      "title": "Embed widget",
+      "subtitle": "Collect founder pitches on your own site; each widget has its own origin allowlist and secret.",
+      "create": "New widget",
+      "openForm": "Open form",
+      "leads": {
+        "title": "Submissions",
+        "empty": "No submissions yet."
+      },
+      "rotate": "Rotate secret",
+      "snippet": "Copy-paste snippet",
+      "copy": "Copy",
+      "copied": "Copied to clipboard.",
+      "copyFailed": "Couldn't copy — browser denied access.",
+      "allowlist": "{{count}} origin(s)",
+      "noAllowlist": "No origin restriction (anyone can embed — be careful).",
+      "rotatedOn": "Rotated on {{date}}",
+      "confirmRotate": "The existing secret will be invalidated. Continue?",
+      "empty": {
+        "title": "No widgets yet",
+        "description": "Create your first widget and paste the snippet on your site."
+      },
+      "createModal": {
+        "title": "Create a new widget",
+        "description": "Empty rows are ignored.",
+        "origins": "Origin allowlist",
+        "originsHint": "Full URL, e.g. https://invest-site.com",
+        "addOrigin": "Add origin",
+        "submit": "Create"
+      },
+      "secretModal": {
+        "title": "Widget secret",
+        "description": "This secret won't be shown again — copy it now and store it safely.",
+        "keyId": "Key ID",
+        "secret": "Secret",
+        "ack": "Got it, I saved it",
+        "warning": "Never commit, log, or screenshot the secret. Rotate if leaked."
+      }
+    },
+    "dm": {
+      "list": {
+        "title": "Messages",
+        "subtitle": "Conversations you've started.",
+        "untitled": "No title yet",
+        "empty": {
+          "title": "No messages yet",
+          "description": "Open Browse to start a conversation with a startup."
+        }
+      },
+      "emptyHint": "Send your first message — the founder will be notified.",
+      "composerPlaceholder": "Type your message…",
+      "notFound": {
+        "title": "Thread not found",
+        "description": "You don't have access to this thread, or it's been deleted."
+      },
+      "statusLabel": {
+        "PENDING": "Request pending",
+        "ACCEPTED": "Active",
+        "REJECTED": "Declined",
+        "CLOSED": "Closed"
+      },
+      "close": {
+        "action": "Close conversation",
+        "confirm": "Close this conversation? You won't be able to message in it again.",
+        "done": "Conversation closed.",
+        "banner": "This conversation is closed."
+      },
+      "deal": {
+        "idleHint": "Reached an agreement? Confirming removes the listing from public search.",
+        "confirmAction": "Confirm the deal",
+        "incomingTitle": "Deal confirmation requested",
+        "incomingBody": "The other side confirmed the deal. If you confirm too, the listing leaves public search and you continue the conversation here.",
+        "confirm": "Confirm",
+        "decline": "Decline",
+        "waitingBody": "Your confirmation was sent. Waiting for the other side.",
+        "retract": "Retract",
+        "confirmedBanner": "Deal confirmed — the listing left public search. Keep discussing the details here.",
+        "confirmedToast": "Deal confirmed.",
+        "declinedToast": "Deal confirmation reset."
+      },
+      "request": {
+        "bannerTitle": "New message request",
+        "bannerBody": "This investor wants to talk. Accepting opens the data room for both sides.",
+        "accept": "Accept",
+        "reject": "Decline",
+        "acceptedToast": "Request accepted — data room unlocked.",
+        "rejectedToast": "Request declined.",
+        "waitingBody": "Request sent. Waiting for the founder to accept.",
+        "rejectedInvestor": "The founder declined this conversation request.",
+        "rejectedFounder": "You declined this request. The conversation is closed."
+      },
+      "nda": {
+        "openModal": "Sign NDA",
+        "signed": "NDA signed.",
+        "signedBadge": "NDA signed",
+        "pendingBadge": "NDA pending",
+        "requiredToMessage": "Sign the NDA before sending your first message.",
+        "modal": {
+          "title": "NDA for data room access",
+          "description": "Accept the confidentiality terms to continue.",
+          "body1": "The founder will share financial and operational data scoped to this thread.",
+          "body2": "By signing, you agree to:",
+          "point1": "Use the shared materials solely for investment evaluation.",
+          "point2": "Not share with third parties or distribute screenshots.",
+          "point3": "Honor these obligations for 24 months, even if the thread closes.",
+          "disclaimer": "This is a simplified MVP acknowledgement; production passes legal review.",
+          "signAndContinue": "Sign and continue"
+        }
+      },
+      "dataroom": {
+        "title": "Data room",
+        "upload": "Upload file",
+        "uploaded": "\"{{name}}\" uploaded.",
+        "ndaRequired": "Sign the NDA first.",
+        "ndaGate": "Sign the NDA to unlock the data room.",
+        "lockedGate": "The data room unlocks once the founder accepts the request.",
+        "closedGate": "This conversation is closed.",
+        "founderDocs": "Founder documents",
+        "sharedFiles": "Shared in this thread",
+        "download": "Download",
+        "empty": "No files shared yet."
+      }
+    }
+  },
+  "widgetIntake": {
+    "heading": "Share your pitch",
+    "subtitle": "Tell the {{company}} team about your startup in a few lines.",
+    "name": { "label": "Your name", "placeholder": "Full name" },
+    "email": { "label": "Email", "placeholder": "you@startup.com" },
+    "company": { "label": "Startup name (optional)", "placeholder": "Acme Inc." },
+    "pitch": {
+      "label": "Short pitch",
+      "placeholder": "What do you do, and what problem do you solve?"
+    },
+    "submit": "Submit",
+    "submitting": "Submitting…",
+    "success": {
+      "title": "Your pitch was sent!",
+      "body": "The investor can review your submission and reach out to you."
+    },
+    "notFound": {
+      "title": "Widget not found",
+      "body": "This link may be invalid or has been removed."
+    },
+    "poweredBy": "Powered by VentureLink AI"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet.",
+    "markAllRead": "Mark all read",
+    "types": {
+      "dm": {
+        "request": "New message request",
+        "message": "New message",
+        "accepted": "Your message request was accepted",
+        "rejected": "Your message request was declined",
+        "closed": "Conversation closed",
+        "dealRequest": "Deal confirmation requested",
+        "dealConfirmed": "Deal confirmed",
+        "dealDeclined": "Deal confirmation declined",
+        "relistPrompt": "Relist your profile?"
+      },
+      "widget": {
+        "lead": "New widget submission"
+      }
+    }
+  },
+  "errors": {
+    "404": {
+      "title": "Page not found",
+      "description": "The page you're looking for may have moved or never existed.",
+      "cta": "Go home"
+    },
+    "boundary": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred. Refreshing usually helps.",
+      "cta": "Refresh page"
+    }
+  }
+}
